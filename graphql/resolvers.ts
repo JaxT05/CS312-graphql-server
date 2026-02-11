@@ -11,8 +11,11 @@ interface WeatherInterface {
 export const resolvers = {
     Query: {
         weather: async (_: string, param: WeatherInterface) => {
-            return [db.find(item => item.zip === param.zip)];
-        }
+            const localWeatherData = db.find((data) => data.zip === param.zip)
+            if (!localWeatherData) return [];
+          const friendsWeatherData = (localWeatherData.friends).map((friendZip) => db.find((friendData) => friendData.zip === friendZip));
+        return [localWeatherData, ...friendsWeatherData]
+}
     },
     Mutation: {
         weather: async (_: string, param: {data: WeatherInterface}) => {

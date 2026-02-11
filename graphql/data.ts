@@ -8,15 +8,15 @@ export const db = [
     },
     {
         zip: "96826",
-        weather: "sunny",
+        weather: "snowy",
         tempC: "30C",
         tempF: "86F",
-        friends: ["96814", "96814"],
+        friends: ["96814", "96815"],
         chanceOfRain: "20%"
     },
     {
         zip: "96814",
-        weather: "sunny",
+        weather: "rainy",
         tempC: "20C",
         tempF: "68F",
         friends: ["96815", "96826"],
