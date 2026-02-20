@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 import { MongoMemoryServer } from "mongodb-memory-server";
 import { storeDocument } from "../mongoose/weather/services";
 
-async function dbConnect(): Promise<any | string> {
+async function dbConnect(): Promise<unknown | string> {
   const mongoServer = await MongoMemoryServer.create();
   const MONGOIO_URI = mongoServer.getUri();
   await mongoose.disconnect();
@@ -32,5 +32,6 @@ async function dbConnect(): Promise<any | string> {
     tempF: "86F",
     friends: ["96815", "96814"],
   });
+  return mongoServer;
 }
 export default dbConnect;
